@@ -6,179 +6,319 @@
 <title>Teaching in Executive Leadership</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 62.5%; height:100%; }
-body { margin:0; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.9; color:#111; overflow-x:hidden; }
-
-.rise-shell { position:relative; z-index:1; display:flex; flex-direction:column; }
-.rise-shell__header { padding:1.8rem 3rem; border-bottom:1px solid #ececec; display:flex; justify-content:space-between; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.9; color:#111; overflow-x:hidden; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3.0rem; background:#ffffff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; }
 .rise-shell__title { font-size:2.4rem; font-weight:600; }
-.rise-shell__body { padding:6rem 0; }
+.rise-shell__meta { font-size:1.5rem; color:#666; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:6.0rem 0; }
+.rise-page { width:100%; max-width:100rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-xs:1.6rem; --space-sm:2.4rem; --space-md:3.6rem; --space-lg:6.0rem; --space-xl:8.4rem; --space-xxl:11.2rem; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#ffffff; border-radius:0.8rem; }
+.rise-block h2 { font-size:2.6rem; margin-bottom:var(--space-sm); line-height:1.3; }
+.rise-block h3 { font-size:2rem; margin-top:var(--space-sm); margin-bottom:1.2rem; }
+.rise-block p { margin-bottom:var(--space-sm); }
 
-.rise-page { max-width:100rem; margin:0 auto; padding:0 3rem; }
-.rise-block { margin:6rem 0; padding:4rem; background:#fff; border-radius:.8rem; }
+.cover-screen {
+  position: fixed; inset: 0; background: #ffffff; z-index: 5000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 2rem; transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.cover-screen.hidden { opacity: 0; visibility: hidden; }
+.cover-title { font-size: 3.2rem; font-weight: 700; margin-bottom: 3rem; max-width: 80rem; }
+.cover-btn {
+  padding: 1.2rem 2.4rem; font-size: 1.8rem; border-radius: 0.6rem; border: none;
+  background: #007CFF; color: #fff; cursor: pointer; font-weight: 600; transition: background 0.2s ease;
+}
+.cover-btn:hover { background: #0066d1; }
 
-h2 { font-size:2.6rem; margin-bottom:2rem; }
-p { margin-bottom:2rem; }
+.callout { border-left:0.6rem solid #007CFF; padding:1.6rem 2rem; background:#f4f9ff; border-radius:0.4rem; margin-bottom:var(--space-sm); }
+.callout2 {
+  text-align: center; font-size: 2.2rem; line-height: 1.6; color: #1a1a1a;
+  max-width: 70rem; margin: 4rem auto; padding: 2rem 1rem; position: relative;
+}
+.callout2::before {
+  content: ""; width: 6rem; height: 0.3rem; background: #006644; border-radius: 1rem;
+  display: block; margin: 0 auto 2rem auto;
+}
 
-.callout { border-left:.6rem solid #007CFF; padding:1.6rem; background:#f4f9ff; }
-
-.flashcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(28rem,1fr)); gap:2rem; }
-.flashcard { background:#f5f5f5; padding:2rem; border-radius:.8rem; text-align:center; cursor:pointer; }
-.flashcard .back { display:none; }
+.flashcards { display:grid; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); gap:var(--space-sm); }
+.flashcard {
+  position:relative; min-height:18rem; cursor:pointer; border-radius:0.8rem; background:#f5f5f5;
+  display:flex; align-items:center; justify-content:center; text-align:center; transition:transform .3s;
+  font-size:1.8rem; font-weight:500; padding:1.6rem;
+}
+.flashcard .back { display:none; font-weight:400; }
 .flashcard.show .front { display:none; }
-.flashcard.show .back { display:block; }
+.flashcard.show .back { display:flex; }
 
-.accordion-item { border:1px solid #ddd; margin-bottom:1rem; }
-.accordion-header { padding:1.6rem; cursor:pointer; background:#f7f7f7; font-weight:600; }
-.accordion-content { display:none; padding:1.6rem; }
+.accordion { border:1px solid #ddd; border-radius:0.8rem; overflow-x:hidden; }
+.accordion-item + .accordion-item { border-top:1px solid #ddd; }
+.accordion-header { background:#f7f7f7; padding:1.6rem; cursor:pointer; font-size:1.8rem; font-weight:600; }
+.accordion-content { display:none; padding:1.6rem; background:#ffffff; }
 .accordion-item.open .accordion-content { display:block; }
 
-.circle-list li { display:flex; margin-bottom:1rem; }
-.circle-num { width:3rem; height:3rem; border-radius:50%; background:#007CFF; color:#fff; display:flex; align-items:center; justify-content:center; margin-right:1rem; }
+.circle-list li { display:flex; align-items:flex-start; margin-bottom:1.4rem; }
+.circle-num {
+  width:3.2rem; height:3.2rem; border-radius:50%; background:#007CFF; display:flex; align-items:center;
+  justify-content:center; color:#fff; font-weight:600; margin-right:1rem; flex:0 0 3.2rem;
+}
 
+.card-sequence { position: relative; margin: 4rem auto; width: 100%; max-width: 80rem; }
+.card-sequence::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%;
+  background: #dcdcdc; transform: translateX(-50%); z-index: 0;
+}
+.sequence-card {
+  position: relative; background: #fff; border-radius: 0.8rem; padding: 2.4rem 3rem; margin: 4rem 0;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-left: 0.4rem solid #0b6b3a; z-index: 2;
+}
+.sequence-card h4 { margin: 0 0 0.8rem; font-size: 1.8rem; font-weight: 700; }
+.sequence-card .sequence-date { color: #0b6b3a; font-weight: 700; font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.6rem; }
+.tab-btn { padding:0.8rem 1.6rem; border-radius:0.7rem; border:1px solid #d0d0d0; background:#fff; cursor:pointer; font-size:1.6rem; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; }
+.tab-content { display:none; margin-top:1.6rem; }
+.tab-content.active { display:block; }
+
+.two-col {
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 2.4rem; margin-top: 2rem;
+}
+.mini-card {
+  border: 1px solid #e5e5e5; border-radius: 0.8rem; padding: 2rem; background:#fafafa;
+}
+.mini-card h4 { margin:0 0 1rem; font-size:1.8rem; }
+.mini-card ul { margin:0; padding-left:2rem; }
+.mini-card li { margin-bottom:0.8rem; }
+
+@media (max-width: 700px) {
+  .card-sequence::before { left: 2rem; }
+  .sequence-card { margin-left: 3rem; }
+}
 </style>
 </head>
 <body>
 
-<svg style="position:fixed; z-index:0; top:0; right:0; width:60%; opacity:0.15;" viewBox="0 0 800 600">
-<defs>
-<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-<circle cx="3" cy="3" r="3" fill="#007CFF"/>
-</pattern>
-</defs>
-<rect width="800" height="600" fill="url(#dots)" />
+<svg style="position:fixed; z-index:0; top:0; right:0; width:60%; opacity:0.15; pointer-events:none;" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
 </svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Teaching in Executive Leadership</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
 
 <div class="rise-shell">
 <header class="rise-shell__header">
-<div class="rise-shell__title">Teaching in Executive Leadership</div>
-<div>10–12 min</div>
+  <div class="rise-shell__title">Teaching in Executive Leadership</div>
+  <div class="rise-shell__meta">10–12 min</div>
 </header>
 
 <main class="rise-shell__body">
 <div class="rise-page">
 
 <section class="rise-block">
-<h2>Lesson Outline</h2>
-<ul class="circle-list" style="list-style:none; padding-left:0;">
-<li><div class="circle-num">1</div><span>What leadership instruction foregrounds</span></li>
-<li><div class="circle-num">2</div><span>Instructional emphasis</span></li>
-<li><div class="circle-num">3</div><span>Effective learning activities</span></li>
-<li><div class="circle-num">4</div><span>What strong work demonstrates</span></li>
-<li><div class="circle-num">5</div><span>Analyzing a course element</span></li>
-<li><div class="circle-num">6</div><span>Reflection questions</span></li>
-</ul>
+  <h2>Lesson Outline</h2>
+  <ul class="circle-list" style="padding-left:0; list-style:none; margin-top:2rem;">
+    <li><div class="circle-num">1</div><span>What executive leadership instruction needs to foreground</span></li>
+    <li><div class="circle-num">2</div><span>Instructional emphasis in this pathway</span></li>
+    <li><div class="circle-num">3</div><span>Effective learning activities</span></li>
+    <li><div class="circle-num">4</div><span>What strong work demonstrates</span></li>
+    <li><div class="circle-num">5</div><span>How a course element can be analyzed</span></li>
+    <li><div class="circle-num">6</div><span>Questions faculty can bring back to their own teaching</span></li>
+  </ul>
 </section>
 
 <section class="rise-block">
-<h2>What Executive Leadership Instruction Needs to Foreground</h2>
-<p>
-Executive leadership instruction centers on decision-making under constraint, not knowledge of management concepts alone. Learners are expected to weigh competing priorities, allocate resources, and justify tradeoffs in ways that are defensible within organizational realities.
-</p>
+  <h2>What Executive Leadership Instruction Needs to Foreground</h2>
+  <p>
+    Executive leadership education is not primarily about knowing frameworks. It is about making decisions under constraint, allocating limited resources, and taking responsibility for outcomes that affect entire systems. That shifts instruction toward judgment, prioritization, and consequence.
+  </p>
 
-<div class="callout">
-Leadership instruction is most effective when it makes tradeoffs visible rather than presenting decisions as straightforward.
-</div>
+  <div class="callout">
+    Leadership instruction is defined by decisions that carry tradeoffs, not by familiarity with management vocabulary.
+  </div>
 
-<ul>
-<li>Competing priorities rather than isolated problems</li>
-<li>Resource limitations that shape decisions</li>
-<li>Consequences that unfold over time</li>
-</ul>
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>What this field tends to foreground</h4>
+      <ul>
+        <li>Resource allocation under competing demands</li>
+        <li>Interpretation of financial and operational signals</li>
+        <li>Responsibility for system-level outcomes</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>What that means for course design</h4>
+      <ul>
+        <li>Require choices where not all priorities can be satisfied</li>
+        <li>Use data that must be interpreted, not just read</li>
+        <li>Evaluate reasoning behind decisions, not just conclusions</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="rise-block">
-<h2>Instructional Emphasis</h2>
-<p>
-Courses in this pathway are most effective when they make reasoning visible across financial, operational, and human dimensions. The instructional focus is not on correct answers, but on how decisions are constructed and defended.
-</p>
+  <h2>Instructional Emphasis</h2>
+  <p>
+    In this pathway, instruction is strongest when it makes tradeoffs explicit. Learners should encounter situations where financial, operational, and human considerations conflict and must be reconciled through defensible reasoning.
+  </p>
 
-<div class="callout">
-A strong leadership task requires justification, not selection.
-</div>
+  <div class="rise-tabs">
+    <button class="tab-btn active" data-group="lead" data-target="lead1">Finance</button>
+    <button class="tab-btn" data-group="lead" data-target="lead2">Operations</button>
+    <button class="tab-btn" data-group="lead" data-target="lead3">Policy</button>
+  </div>
 
-<ul>
-<li>How financial constraints influence choices</li>
-<li>How decisions affect teams and organizational culture</li>
-<li>How policy and regulation shape available options</li>
-</ul>
+  <div class="tab-content active" id="lead1" data-group="lead">
+    <h3>Financial interpretation should drive decisions</h3>
+    <p>
+      Leadership work depends on reading financial signals in context. Instruction should move beyond terminology and focus on how budgets, margins, and cost structures inform what is possible.
+    </p>
+    <div class="callout">Financial data only matters when it changes a decision.</div>
+  </div>
+
+  <div class="tab-content" id="lead2" data-group="lead">
+    <h3>Operational thinking should be visible</h3>
+    <p>
+      Effective leaders understand how workflows, staffing models, and constraints interact. Instruction should require learners to connect decisions to operational feasibility rather than treating strategy as abstract.
+    </p>
+    <ul>
+      <li>Impact on throughput and access</li>
+      <li>Staffing and workload implications</li>
+      <li>Feasibility over time</li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="lead3" data-group="lead">
+    <h3>Policy should be treated as constraint and leverage</h3>
+    <p>
+      Policy is not background context. It shapes reimbursement, compliance, and organizational behavior. Instruction becomes more useful when learners must account for policy limits and opportunities in their decisions.
+    </p>
+  </div>
 </section>
 
 <section class="rise-block">
-<h2>Effective Learning Activities</h2>
+  <h2>Effective Learning Activities</h2>
+  <p>
+    Activities in this pathway should mirror executive work: interpreting data, making constrained decisions, and explaining tradeoffs. Tasks that only summarize concepts do not surface leadership thinking.
+  </p>
 
-<div class="accordion-item open">
-<div class="accordion-header">Resource allocation scenario</div>
-<div class="accordion-content">
-<p>
-Learners are given a fixed budget and multiple competing needs such as staffing, technology, and patient access. The task involves prioritizing allocations and explaining tradeoffs.
-</p>
-<p><strong>Example:</strong> “Review a department facing staffing shortages and rising patient demand. Consider how limited funds should be distributed and what tradeoffs are implied.”</p>
-</div>
-</div>
+  <div class="accordion">
+    <div class="accordion-item open">
+      <div class="accordion-header">Budget allocation scenario</div>
+      <div class="accordion-content">
+        <p>
+          Learners are given a fixed budget and competing organizational needs. They must allocate resources and justify tradeoffs, including what will not be funded.
+        </p>
+        <p><strong>Example:</strong> “Allocate a limited operating budget across staffing, technology, and patient access initiatives. Explain which priorities are deferred and why.”</p>
+      </div>
+    </div>
 
-<div class="accordion-item">
-<div class="accordion-header">Policy impact analysis</div>
-<div class="accordion-content">
-<p>
-Learners analyze how a policy change affects operations, finances, and patient care. The emphasis is on interpretation of consequences rather than summary of the policy.
-</p>
-</div>
-</div>
+    <div class="accordion-item">
+      <div class="accordion-header">Operational redesign analysis</div>
+      <div class="accordion-content">
+        <p>
+          Learners evaluate a workflow problem and propose a redesign. The value lies in connecting the change to measurable outcomes and constraints.
+        </p>
+        <p><strong>Example:</strong> “Review a clinic experiencing long wait times and staff burnout. Analyze where the bottlenecks occur and how changes would affect throughput and staffing.”</p>
+      </div>
+    </div>
 
-<div class="accordion-item">
-<div class="accordion-header">Team leadership case</div>
-<div class="accordion-content">
-<p>
-A scenario presents conflict, burnout, or misalignment within a team. Learners consider leadership responses and their implications.
-</p>
-</div>
-</div>
-
+    <div class="accordion-item">
+      <div class="accordion-header">Policy impact brief</div>
+      <div class="accordion-content">
+        <p>
+          Learners analyze a policy change and assess its organizational implications. The task focuses on consequences, not description.
+        </p>
+        <p><strong>Example:</strong> “Evaluate how a reimbursement policy shift would affect service delivery and financial stability.”</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="rise-block">
-<h2>What Strong Work Demonstrates</h2>
+  <h2>What Strong Work Demonstrates</h2>
+  <p>
+    Evaluation should focus on whether learners make defensible decisions under constraint and explain the consequences of those decisions.
+  </p>
 
-<div class="flashcards">
-<div class="flashcard"><div class="front">Click</div><div class="back">Clear articulation of tradeoffs rather than presenting decisions as cost-free.</div></div>
-<div class="flashcard"><div class="front">Click</div><div class="back">Connection between financial, operational, and human factors.</div></div>
-<div class="flashcard"><div class="front">Click</div><div class="back">Recognition of constraints rather than idealized solutions.</div></div>
-<div class="flashcard"><div class="front">Click</div><div class="back">Reasoning that remains defensible in real organizational conditions.</div></div>
-</div>
-
+  <div class="flashcards">
+    <div class="flashcard">
+      <div class="front">Click to reveal 1</div>
+      <div class="back">A strong submission identifies tradeoffs rather than presenting all priorities as equally achievable.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 2</div>
+      <div class="back">A strong submission uses financial or operational data to justify decisions, not just describe it.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 3</div>
+      <div class="back">A strong submission anticipates consequences across teams, workflows, or outcomes.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 4</div>
+      <div class="back">A strong submission shows awareness of constraints such as policy, staffing, or budget limits.</div>
+    </div>
+  </div>
 </section>
 
 <section class="rise-block">
-<h2>Analyzing a Course Element</h2>
-<p>
-A leadership case becomes more instructionally useful when it requires learners to justify decisions under constraint rather than identify a preferred option.
-</p>
+  <h2>How a Course Element Can Be Analyzed</h2>
+  <div class="callout2">
+    A useful leadership task forces a decision where every option carries cost, risk, or consequence.
+  </div>
 
-<div class="callout">
-The key question is whether the task reveals decision-making or conceals it.
-</div>
+  <div class="card-sequence">
+    <div class="sequence-card">
+      <div class="sequence-date">Sample element</div>
+      <h4>Strategic decision brief</h4>
+      <p>
+        A course presents declining margins alongside increasing patient demand and staffing shortages. Learners must submit a decision memo.
+      </p>
+    </div>
 
-<p>
-Faculty may examine whether course elements surface tradeoffs, constraints, and consequences clearly enough to evaluate reasoning.
-</p>
+    <div class="sequence-card">
+      <div class="sequence-date">What to notice</div>
+      <h4>Where the instructional value sits</h4>
+      <p>
+        The task becomes more effective when it requires prioritization, not optimization. Learners must decide what to protect, what to change, and what to accept as loss.
+      </p>
+    </div>
 
+    <div class="sequence-card">
+      <div class="sequence-date">What the evaluation can attend to</div>
+      <h4>Observable evidence in the submission</h4>
+      <p>
+        Faculty can evaluate whether the learner uses data appropriately, identifies constraints, and justifies tradeoffs without overpromising outcomes.
+      </p>
+    </div>
+  </div>
 </section>
 
 <section class="rise-block">
-<h2>Questions to Bring Back to Your Course</h2>
-
-<ul>
-<li>Does the activity require tradeoffs or allow ideal solutions?</li>
-<li>Are financial and operational constraints visible?</li>
-<li>Does the evaluation attend to reasoning, not just outcomes?</li>
-<li>Does the task reflect real leadership conditions?</li>
-</ul>
-
-<div class="callout">
-Leadership instruction is strongest when decisions must be justified under pressure, not simply chosen.
-</div>
-
+  <h2>Questions Faculty Can Bring Back to Their Own Teaching</h2>
+  <p>
+    Leadership instruction depends on whether the course reveals decision-making under constraint rather than presenting idealized scenarios.
+  </p>
+  <ul>
+    <li>Does the activity require choosing between competing priorities?</li>
+    <li>Is financial or operational data used to justify decisions?</li>
+    <li>Are consequences and tradeoffs made visible in the response?</li>
+    <li>Does the task reflect real organizational constraints?</li>
+  </ul>
+  <div class="callout">
+    The strongest leadership courses do not simulate control. They simulate constraint.
+  </div>
 </section>
 
 </div>
@@ -186,11 +326,43 @@ Leadership instruction is strongest when decisions must be justified under press
 </div>
 
 <script>
-document.querySelectorAll('.flashcard').forEach(card=>{
-card.addEventListener('click',()=>card.classList.toggle('show'));
+document.querySelectorAll('.flashcard').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('show');
+  });
 });
-document.querySelectorAll('.accordion-header').forEach(h=>{
-h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+const cover = document.getElementById('cover');
+const beginBtn = document.getElementById('coverBegin');
+beginBtn.addEventListener('click', () => {
+  cover.classList.add('hidden');
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  if (!group || !targetId) return;
+  const block = btn.closest('.rise-block') || document;
+  const allButtons = block.querySelectorAll('.tab-btn[data-group="' + group + '"]');
+  const allContents = block.querySelectorAll('.tab-content[data-group="' + group + '"]');
+  allButtons.forEach(b => b.classList.remove('active'));
+  allContents.forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) {
+    target.classList.add('active');
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
 });
 </script>
 
